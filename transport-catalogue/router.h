@@ -6,6 +6,9 @@
 #include <vector>
 #include <optional>
 #include <limits>
+#include <algorithm>
+#include <functional>
+#include <utility>
 
 namespace graph {
 
@@ -22,7 +25,7 @@ namespace graph {
             std::vector<EdgeId> edges;
         };
 
-        // Алгоритм A*
+        // Алгоритм Дейкстры
         std::optional<RouteInfo> BuildRoute(VertexId from, VertexId to) const {
             // Обработка случая, когда начальная и конечная вершины совпадают
             if (from == to) return RouteInfo{Weight{0}, {}};
