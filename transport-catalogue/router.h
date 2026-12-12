@@ -25,7 +25,7 @@ namespace graph {
             std::vector<EdgeId> edges;
         };
 
-        // Алгоритм Дейкстры
+        // Алгоритм Дейкстры на бинарной куче с ленивым удалением устаревших записей 
         std::optional<RouteInfo> BuildRoute(VertexId from, VertexId to) const {
             // Обработка случая, когда начальная и конечная вершины совпадают
             if (from == to) return RouteInfo{Weight{0}, {}};
